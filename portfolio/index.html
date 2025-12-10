@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nallapu Rakshith | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0b1020;
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.15);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --card: #111827;
+      --border: #1f2937;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px;
+      margin-bottom: 32px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(15,23,42,0.95), rgba(15,23,42,0.7));
+      border: 1px solid rgba(148,163,184,0.18);
+      box-shadow: 0 22px 60px rgba(15,23,42,0.75);
+      backdrop-filter: blur(18px);
+      position: sticky;
+      top: 16px;
+      z-index: 20;
+    }
+    .logo-name {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #4f46e5, #0ea5e9);
+      border: 2px solid rgba(248,250,252,0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #f9fafb;
+      box-shadow: 0 12px 30px rgba(15,23,42,0.8);
+    }
+    .logo-name h1 {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+    .logo-name span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+    nav a {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      color: var(--muted);
+      text-decoration: none;
+      transition: 0.18s ease;
+    }
+    nav a:hover {
+      color: #e5e7eb;
+      border-color: rgba(148,163,184,0.35);
+      background: rgba(15,23,42,0.9);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+      color: #f9fafb;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(37,99,235,0.45);
+    }
+    .btn-primary:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(260px, 2fr);
+      gap: 22px;
+      align-items: flex-start;
+    }
+    @media (max-width: 840px) {
+      main { grid-template-columns: 1fr; }
+      header { position: static; }
+    }
+
+    section {
+      margin-bottom: 26px;
+      padding: 20px 18px;
+      border-radius: 18px;
+      background: rgba(15,23,42,0.93);
+      border: 1px solid rgba(31,41,55,0.95);
+      box-shadow: 0 18px 45px rgba(15,23,42,0.85);
+    }
+    h2 {
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .tagline {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      border: 1px solid rgba(148,163,184,0.4);
+      color: #e5e7eb;
+      background: rgba(15,23,42,0.9);
+    }
+
+    .timeline-item {
+      margin-bottom: 10px;
+    }
+    .timeline-item span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .timeline-item h3 {
+      font-size: 0.95rem;
+      margin-top: 3px;
+    }
+    .timeline-item p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .skill-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.96);
+      border: 1px solid rgba(55,65,81,0.95);
+      font-size: 0.8rem;
+      color: #e5e7eb;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .project-card {
+      background: radial-gradient(circle at top, #111827, #020617);
+      border-radius: 14px;
+      padding: 14px 13px;
+      border: 1px solid rgba(55,65,81,0.9);
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 10% 0, rgba(79,70,229,0.3), transparent 55%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+    .project-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .project-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .project-desc {
+      font-size: 0.86rem;
+      color: #d1d5db;
+      margin-bottom: 6px;
+    }
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 3px;
+    }
+    .project-tag {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(75,85,99,0.9);
+      color: #e5e7eb;
+    }
+
+    aside section {
+      background: rgba(15,23,42,0.96);
+    }
+    .contact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.88rem;
+    }
+    .contact-row div {
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(52,211,153,0.6);
+      color: #a7f3d0;
+      background: rgba(6,78,59,0.3);
+      margin-top: 6px;
+    }
+    .cert-list {
+      list-style: none;
+      padding-left: 0;
+      font-size: 0.86rem;
+      color: #d1d5db;
+    }
+    .cert-list li {
+      margin-bottom: 6px;
+    }
+    footer {
+      text-align: center;
+      margin-top: 26px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-name">
+        <div class="avatar">NR</div>
+        <div>
+          <h1>Nallapu Rakshith</h1>
+          <span>Aspiring Java & Web Developer</span>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certificates">Certificates</a>
+        <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+          Contact
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <div>
+        <section id="about">
+          <h2>About</h2>
+          <div class="tagline">Motivated developer building real projects</div>
+          <p class="subtitle">
+            Final-year B.Tech student from KL University with hands-on experience in web development, backend engineering, and problem solving through competitive platforms. [file:1]
+          </p>
+          <div class="chips">
+            <span class="chip">B.Tech, 2022–2026 • CGPA 7.90 [file:1]</span>
+            <span class="chip">Hyderabad, India [file:1]</span>
+            <span class="chip">500+ problems solved (LeetCode, HackerRank, HackerEarth) [file:1]</span>
+          </div>
+        </section>
+
+        <section id="education">
+          <h2>Education</h2>
+          <div class="timeline-item">
+            <span>2022 – 2026 · Hyderabad, India [file:1]</span>
+            <h3>KL University · B.Tech</h3>
+            <p>Focused on computer science fundamentals, web development, and applied software engineering with practical project experience. [file:1]</p>
+          </div>
+        </section>
+
+        <section id="projects">
+          <h2>Projects</h2>
+          <div class="projects-grid">
+            <article class="project-card">
+              <div class="project-title">Studious – AI Chat with Documents</div>
+              <div class="project-meta">Python · OpenAI API · Document Processing [file:1]</div>
+              <p class="project-desc">
+                Built an AI chat app where users upload PDFs and other documents and ask natural language queries over the content, receiving context-aware responses in real time. [file:1]
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">NLP</span>
+                <span class="project-tag">File parsing</span>
+                <span class="project-tag">Prompt engineering</span>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-title">Expense Tracker Backend</div>
+              <div class="project-meta">Java · Spring Boot · MySQL · REST APIs [file:1]</div>
+              <p class="project-desc">
+                Developed backend services for logging expenses, managing categories, and tracking budgets with secure, scalable RESTful APIs that support monthly summaries and insights. [file:1]
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">OOP</span>
+                <span class="project-tag">Backend</span>
+                <span class="project-tag">APIs</span>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-title">PharmaForge – Drug Prediction</div>
+              <div class="project-meta">Python · SVC · ML Workflow [file:1]</div>
+              <p class="project-desc">
+                Implemented a model using support vector classification to predict potential medicines from molecular and chemical features with evaluation using accuracy and precision. [file:1]
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">Machine learning</span>
+                <span class="project-tag">Data preprocessing</span>
+                <span class="project-tag">Model evaluation</span>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <aside>
+        <section id="skills">
+          <h2>Skills</h2>
+          <div class="skills-grid">
+            <span class="skill-pill">Java [file:1]</span>
+            <span class="skill-pill">C [file:1]</span>
+            <span class="skill-pill">SQL [file:1]</span>
+            <span class="skill-pill">Spring Boot [file:1]</span>
+            <span class="skill-pill">REST APIs [file:1]</span>
+            <span class="skill-pill">Problem Solving (DSA) [file:1]</span>
+          </div>
+        </section>
+
+        <section id="certificates">
+          <h2>Certificates</h2>
+          <ul class="cert-list">
+            <li>
+  Advanced Automation Certification – Mastered UiPath Studio, RPA bots, and workflow orchestration to automate repetitive tasks, boosting productivity by 40%+ in enterprise environments [file:1]
+</li>
+          </ul>
+          <div class="badge">Continuous learner • New tech & tools</div>
+        </section>
+
+        <section id="contact">
+          <h2>Contact</h2>
+          <div class="contact-row">
+            <div>Email: <a href="mailto:2210030349cse@gmail.com">2210030349cse@gmail.com</a> [file:1]</div>
+            <div>Phone: <a href="tel:+917993805556">+91 79938 05556</a> [file:1]</div>
+            <div>LinkedIn: <a href="https://linkedin.com/in/rakshith-nallapu-6a378228a/" target="_blank">linkedin.com/in/rakshith-nallapu-6a378228a/</a> [file:1]</div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer>
+      © <span id="year"></span> Nallapu Rakshith. All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
